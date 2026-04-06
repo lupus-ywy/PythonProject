@@ -1,7 +1,7 @@
 from langchain_community.embeddings import DashScopeEmbeddings
 from langchain_community.llms import Tongyi
 from app.config import settings
-from app.rag.vectorstore import get_vectorstore
+from app.rag.vectorstore import get_vectorstore, get_audio_vectorstore
 
 
 def get_llm():
@@ -22,6 +22,9 @@ def get_embeddings():
 
 def get_vs():
     return get_vectorstore(get_embeddings())
+
+def get_audio_vs():
+    return get_audio_vectorstore(get_embeddings())
 
 if __name__ == '__main__':
     print('--------------')
